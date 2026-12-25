@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Pengaturan viewport agar responsif di ponsel, tablet, dan desktop -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTOFOLIO — 2026</title>
+
+  <!-- Memuat Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat Font Google: Anton untuk judul tebal berdampak tinggi + Inter untuk teks isi yang bersih -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Anton', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#0b0b0b',
+            panel: '#141417',
+            card: '#1b1b1f',
+            folderLight: '#c8c6c1',
+            folderDark: '#6f6e6b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Latar belakang logam gelap bertekstur sapuan kuas (brushed charcoal) */
+    .brushed-metal {
+      background-color: #0b0b0b;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.022) 0px,
+          rgba(255, 255, 255, 0.022) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.085) 0%, rgba(18, 18, 20, 0.94) 58%, #070708 100%);
+    }
+
+    /* Kilau metalik bergerak halus di latar belakang */
+    .metallic-sheen {
+      background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.035) 48%,
+        rgba(255, 255, 255, 0.06) 50%,
+        rgba(255, 255, 255, 0.035) 52%,
+        transparent 70%
+      );
+      background-size: 220% 220%;
+      animation: sheenMove 14s ease-in-out infinite;
+    }
+
+    @keyframes sheenMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Keyframes untuk animasi masuk kinetik */
+    @keyframes slideFromLeft {
+      0% { opacity: 0; transform: translateX(-56px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes slideFromRight {
+      0% { opacity: 0; transform: translateX(56px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes slideFromTop {
+      0% { opacity: 0; transform: translateY(-48px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideFromBottom {
+      0% { opacity: 0; transform: translateY(48px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heroTitleExpand {
+      0% { opacity: 0; letter-spacing: 0.14em; transform: scale(0.92); }
+      100% { opacity: 1; letter-spacing: 0.01em; transform: scale(1); }
+    }
+
+    @keyframes popDot {
+      0% { opacity: 0; transform: scale(0.2); }
+      70% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverseSlow {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes folderRise {
+      0% { opacity: 0; transform: translateY(70px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes wipeCurtainHorizontal {
+      0% { transform: scaleX(0); transform-origin: left center; }
+      45% { transform: scaleX(1); transform-origin: left center; }
+      55% { transform: scaleX(1); transform-origin: right center; }
+      100% { transform: scaleX(0); transform-origin: right center; }
+    }
+
+    @keyframes inkSplashExpand {
+      0% { transform: scale(0.05) rotate(-12deg); opacity: 0.95; }
+      48% { transform: scale(1.25) rotate(4deg); opacity: 1; }
+      72% { transform: scale(1.3) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1.55) rotate(10deg); opacity: 0; }
+    }
+
+    @keyframes gearWipe {
+      0% { transform: translateX(100%) rotate(0deg); opacity: 1; }
+      50% { transform: translateX(0%) rotate(-180deg); opacity: 1; }
+      100% { transform: translateX(-110%) rotate(-360deg); opacity: 0; }
+    }
+
+    /* Kelas animasi yang dipicu setiap kali slide aktif */
+    .slide-active .anim-left {
+      animation: slideFromLeft 0.68s var(--ease-cinematic) both;
+    }
+    .slide-active .anim-right {
+      animation: slideFromRight 0.68s var(--ease-cinematic) both;
+    }
+    .slide-active .anim-top {
+      animation: slideFromTop 0.65s var(--ease-cinematic) both;
+    }
+    .slide-active .anim-bottom {
+      animation: slideFromBottom 0.68s var(--ease-cinematic) both;
+    }
+    .slide-active .anim-hero-title {
+      animation: heroTitleExpand 0.85s var(--ease-cinematic) both;
+    }
+    .slide-active .anim-dot-1 { animation: popDot 0.55s var(--ease-bounce) 0.12s both; }
+    .slide-active .anim-dot-2 { animation: popDot 0.55s var(--ease-bounce) 0.22s both; }
+    .slide-active .anim-dot-3 { animation: popDot 0.55s var(--ease-bounce) 0.32s both; }
+    .slide-active .anim-folder { animation: folderRise 0.72s var(--ease-cinematic) both; }
+
+    .delay-150 { animation-delay: 0.15s !important; }
+    .delay-200 { animation-delay: 0.2s !important; }
+    .delay-300 { animation-delay: 0.3s !important; }
+
+    .float-slow { animation: gentleFloat 4.5s ease-in-out infinite; }
+    .spin-gear { animation: spinSlow 11s linear infinite; transform-origin: center; }
+    .spin-gear-rev { animation: spinReverseSlow 9s linear infinite; transform-origin: center; }
+
+    /* Animasi Lapisan Transisi */
+    .run-horizontal-wipe {
+      animation: wipeCurtainHorizontal 0.62s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    }
+    .run-ink-splash {
+      animation: inkSplashExpand 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .run-gear-wipe {
+      animation: gearWipe 0.72s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+
+    /* Sorotan elemen saat Mode Edit Teks aktif */
+    body.edit-mode [data-editable] {
+      outline: 1.5px dashed rgba(250, 204, 21, 0.8);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+    }
+    body.edit-mode [data-editable]:focus {
+      outline: 2px solid #facc15;
+      background-color: rgba(250, 204, 21, 0.1);
+    }
+
+    /* Sorotan saat menarik berkas foto (drag-and-drop) di atas bingkai foto */
+    .photo-dropzone.drag-over {
+      outline: 3px dashed #38bdf8;
+      outline-offset: -4px;
+      filter: brightness(1.12);
+    }
+
+    /* Bilah gulir kustom */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f0f11; }
+    ::-webkit-scrollbar-thumb { background: #34343a; border-radius: 9999px; }
+  </style>
+</head>
+
+<body class="brushed-metal text-white font-sans min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-white selection:text-black">
+
+  <!-- Lapisan Kilau Metalik Latar Belakang -->
+  <div class="pointer-events-none fixed inset-0 metallic-sheen z-0"></div>
+
+  <!-- ======================================================================= -->
+  <!-- LAPISAN TRANSISI SINEMATIK (Sapuan Horizontal, Percikan Tinta, Roda Gigi)-->
+  <!-- ======================================================================= -->
+  <!-- 1. Transisi Sapuan Metalik Horizontal -->
+  <div id="wipeOverlay" class="pointer-events-none fixed inset-0 z-50 hidden bg-zinc-200/95"></div>
+
+  <!-- 2. Transisi Sapuan Tinta Cair SVG (Masuk ke Slide Keahlian) -->
+  <div id="inkSplashOverlay" class="pointer-events-none fixed inset-0 z-50 hidden items-center justify-center overflow-hidden">
+    <svg id="inkSplashSvg" viewBox="0 0 1000 1000" class="w-[155vmax] h-[155vmax] shrink-0">
+      <path
+        fill="#1e1e22"
+        d="M500,90 C610,75 725,130 805,215 C885,300 945,415 920,530 C895,645 815,735 725,815 C635,895 520,945 405,915 C290,885 185,805 125,700 C65,595 60,460 115,350 C170,240 285,165 390,120 C430,103 465,94 500,90 Z"
+      />
+      <path
+        fill="#8e8e93"
+        opacity="0.85"
+        d="M510,180 C600,170 695,220 755,295 C815,370 845,470 815,565 C785,660 705,735 615,785 C525,835 415,850 325,805 C235,760 175,660 165,555 C155,450 195,340 275,270 C345,210 430,188 510,180 Z"
+      />
+      <!-- Tetesan tinta melayang -->
+      <circle cx="160" cy="210" r="34" fill="#8e8e93" />
+      <circle cx="845" cy="190" r="28" fill="#d1d1d6" />
+      <circle cx="860" cy="790" r="42" fill="#636366" />
+      <circle cx="170" cy="810" r="30" fill="#a1a1aa" />
+    </svg>
+  </div>
+
+  <!-- 3. Transisi Roda Gigi Industri (Masuk ke Slide Pengalaman Magang) -->
+  <div id="gearWipeOverlay" class="pointer-events-none fixed inset-0 z-50 hidden items-center justify-center bg-zinc-900/95">
+    <svg viewBox="0 0 200 200" class="w-56 h-56 text-zinc-400">
+      <path
+        fill="currentColor"
+        d="M88 18h24l4 20a64 64 0 0 1 17 7l18-10 17 17-10 18a64 64 0 0 1 7 17l20 4v24l-20 4a64 64 0 0 1-7 17l10 18-17 17-18-10a64 64 0 0 1-17 7l-4 20H88l-4-20a64 64 0 0 1-17-7l-18 10-17-17 10-18a64 64 0 0 1-7-17l-20-4V88l20-4a64 64 0 0 1 7-17L32 49l17-17 18 10a64 64 0 0 1 17-7l4-20zm12 52a30 30 0 1 0 0 60 30 30 0 0 0 0-60z"
+      />
+    </svg>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- BILAH NAVIGASI ATAS PUTIH BERSIH                                        -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-white text-black shadow-md border-b border-zinc-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-2">
+      <!-- Kiri: Tombol Menu Laci + Tautan Bagian Utama -->
+      <div class="flex items-center gap-3">
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Buka Daftar Halaman"
+          class="p-1.5 rounded-lg hover:bg-zinc-200 active:scale-95 transition text-black"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
+          </svg>
+        </button>
+
+        <!-- Tautan Navigasi Desktop (100% Bahasa Indonesia) -->
+        <nav aria-label="Navigasi Utama Portofolio" class="hidden lg:flex items-center gap-5 xl:gap-7 text-[11px] font-extrabold tracking-[0.11em] uppercase">
+          <button data-nav="0" onclick="goToSlide(0)" class="nav-link py-0.5 border-b-2 border-black text-black transition">BERANDA</button>
+          <button data-nav="1" onclick="goToSlide(1)" class="nav-link py-0.5 border-b-2 border-transparent text-zinc-500 hover:text-black transition">TENTANG SAYA</button>
+          <button data-nav="2" onclick="goToSlide(2)" class="nav-link py-0.5 border-b-2 border-transparent text-zinc-500 hover:text-black transition">PENDIDIKAN</button>
+          <button data-nav="3" onclick="goToSlide(3)" class="nav-link py-0.5 border-b-2 border-transparent text-zinc-500 hover:text-black transition">KEAHLIAN</button>
+          <button data-nav="4" onclick="goToSlide(4)" class="nav-link py-0.5 border-b-2 border-transparent text-zinc-500 hover:text-black transition">PENGALAMAN</button>
+          <button data-nav="8" onclick="goToSlide(8)" class="nav-link py-0.5 border-b-2 border-transparent text-zinc-500 hover:text-black transition">KONTAK</button>
+        </nav>
+      </div>
+
+      <!-- Kanan: Tombol Edit Teks + Kelola Foto + Tahun 2026 -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          id="editModeBtn"
+          type="button"
+          onclick="toggleEditMode()"
+          class="px-2.5 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold tracking-wider uppercase bg-zinc-100 hover:bg-zinc-200 text-zinc-900 border border-zinc-300 transition"
+          title="Klik untuk mengedit teks langsung di halaman"
+        >
+          ✎ Edit Teks
+        </button>
+
+        <button
+          type="button"
+          onclick="openPhotoManagerModal()"
+          class="px-2.5 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold tracking-wider uppercase bg-black text-white hover:bg-zinc-800 transition"
+          title="Buka pengelola seluruh foto portofolio"
+        >
+          📷 Kelola Foto
+        </button>
+
+        <span class="text-xs sm:text-sm font-black tracking-[0.14em] text-black pl-1">2026</span>
+      </div>
+    </div>
+
+    <!-- Laci Daftar Halaman (Tersedia di Ponsel maupun Desktop) -->
+    <div id="slideDrawer" class="hidden bg-white/98 border-b border-zinc-200 px-4 sm:px-6 py-3 shadow-xl">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 text-[11px] font-extrabold uppercase tracking-wider">
+        <button onclick="goToSlide(0); closeDrawer();" class="px-3 py-2 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-left transition">01. Beranda</button>
+        <button onclick="goToSlide(1); closeDrawer();" class="px-3 py-2 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-left transition">02. Tentang Saya</button>
+        <button onclick="goToSlide(2); closeDrawer();" class="px-3 py-2 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-left transition">03. Pendidikan</button>
+        <button onclick="goToSlide(3); closeDrawer();" class="px-3 py-2 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-left transition">04. Keahlian</button>
+        <button onclick="goToSlide(4); closeDrawer();" class="px-3 py-2 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-left transition">05. Pengalaman</button>
+        <button onclick="goToSlide(5); closeDrawer();" class="px-3 py-2 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-left transition">06. Laboratorium</button>
+        <button onclick="goToSlide(6); closeDrawer();" class="px-3 py-2 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-left transition">07. Dokumentasi</button>
+        <button onclick="goToSlide(7); closeDrawer();" class="px-3 py-2 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-left transition">08. Magang</button>
+        <button onclick="goToSlide(8); closeDrawer();" class="px-3 py-2 rounded-lg bg-zinc-100 hover:bg-black hover:text-white text-left transition">09. Kontak</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- TOMBOL PANAH MELAYANG DI SISI KANAN                                     -->
+  <!-- ======================================================================= -->
+  <div class="hidden md:flex flex-col items-center gap-2.5 fixed right-4 lg:right-6 top-1/2 -translate-y-1/2 z-30">
+    <button
+      id="prevSlideBtn"
+      type="button"
+      onclick="prevSlide()"
+      aria-label="Halaman Sebelumnya"
+      class="w-10 h-10 rounded-full bg-zinc-400/75 hover:bg-white text-black shadow-lg flex items-center justify-center transition active:scale-90 backdrop-blur-sm"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+
+    <span id="slideCounter" class="text-[10px] font-extrabold tracking-widest text-zinc-300 bg-black/60 px-2.5 py-0.5 rounded-full select-none">
+      01/09
+    </span>
+
+    <button
+      id="nextSlideBtn"
+      type="button"
+      onclick="nextSlide()"
+      aria-label="Halaman Berikutnya"
+      class="w-10 h-10 rounded-full bg-zinc-400/75 hover:bg-white text-black shadow-lg flex items-center justify-center transition active:scale-90 backdrop-blur-sm"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PANGGUNG UTAMA 9 HALAMAN SLIDE                                          -->
+  <!-- ======================================================================= -->
+  <main id="slideStage" class="relative z-10 flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-8 lg:px-14 py-4 sm:py-6 flex flex-col justify-between">
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 0: BERANDA (PORTOFOLIO + FOTO PROFIL PARALAKS + TITIK SAMPING)  -->
+    <!-- ===================================================================== -->
+    <section data-slide="0" data-transition="wipe" class="slide-panel slide-active my-auto w-full">
+      <div class="relative min-h-[76vh] flex flex-col justify-between py-4 sm:py-6">
+
+        <!-- Baris Atas: Tiga Titik Dekoratif di Sisi Kiri dan Kanan -->
+        <div class="flex items-center justify-between w-full px-1 sm:px-4 pt-4 sm:pt-8">
+          <div class="flex items-center gap-2 sm:gap-3.5">
+            <span class="anim-dot-1 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-zinc-300/90 shadow"></span>
+            <span class="anim-dot-2 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-zinc-300/80 shadow"></span>
+            <span class="anim-dot-3 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-zinc-300/70 shadow"></span>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3.5">
+            <span class="anim-dot-3 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-zinc-300/70 shadow"></span>
+            <span class="anim-dot-2 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-zinc-300/80 shadow"></span>
+            <span class="anim-dot-1 w-4 h-4 sm:w-7 sm:h-7 rounded-full bg-zinc-300/90 shadow"></span>
+          </div>
+        </div>
+
+        <!-- Panggung Tengah: Foto Profil Berlapis di Tengah Teks Raksasa PORTOFOLIO -->
+        <div class="relative my-auto flex items-center justify-center py-6 sm:py-10">
+          <!-- Lapisan Belakang Teks PORTOFOLIO -->
+          <h1
+            aria-hidden="true"
+            class="anim-hero-title font-display uppercase text-white text-[17vw] sm:text-[14.5vw] lg:text-[168px] leading-[0.88] tracking-tight text-center select-none z-10 drop-shadow-[0_12px_32px_rgba(0,0,0,0.85)]"
+          >
+            PORTOFOLIO
+          </h1>
+
+          <!-- Kartu Foto Profil Tengah dengan Efek Paralaks -->
+          <div id="heroParallaxCard" class="anim-bottom delay-150 absolute z-20 flex flex-col items-center">
+            <div class="float-slow relative group">
+              <div
+                data-photo-slot="photo-hero"
+                class="photo-dropzone w-40 h-56 sm:w-56 sm:h-80 md:w-64 md:h-[360px] rounded-[28px] overflow-hidden border-2 border-white/25 bg-gradient-to-b from-zinc-800 to-zinc-950 shadow-[0_24px_60px_rgba(0,0,0,0.95)]"
+              >
+                <img
+                  id="photo-hero"
+                  src="https://placehold.co/520x740/1b1b20/ffffff?text=FOTO+UTAMA+PROFIL"
+                  onerror="this.src='https://placehold.co/520x740/1b1b20/ffffff?text=FOTO+PROFIL'"
+                  alt="Foto Profil Utama"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Tombol Ganti Foto Saat Kursor Diarahkan -->
+              <button
+                type="button"
+                onclick="triggerPhotoUpload('photo-hero')"
+                class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-full bg-black/85 text-white text-[10px] font-bold uppercase tracking-wider border border-white/25 whitespace-nowrap"
+              >
+                📷 Ganti Foto
+              </button>
+            </div>
+          </div>
+
+          <!-- Garis Tepi Huruf Depan agar Foto Terlihat Menyatu di Dalam Tipografi -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none font-display uppercase text-transparent text-[17vw] sm:text-[14.5vw] lg:text-[168px] leading-[0.88] tracking-tight text-center select-none z-30 absolute"
+            style="-webkit-text-stroke: 1.5px rgba(255,255,255,0.45);"
+          >
+            PORTOFOLIO
+          </div>
+        </div>
+
+        <!-- Kiri Bawah: Keterangan Penyaji Portofolio -->
+        <div class="anim-left delay-300 flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1 sm:px-4 pb-2">
+          <div>
+            <p class="text-xs sm:text-sm font-medium text-zinc-300">Disajikan oleh</p>
+            <div class="w-40 sm:w-52 h-[1.5px] bg-white/70 my-1.5"></div>
+            <p data-editable data-edit-id="hero-name" class="text-lg sm:text-2xl font-extrabold tracking-wide text-white">
+              Ade Age Fidianto, S.T.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextSlide()"
+            class="self-start sm:self-end inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white hover:text-black text-xs font-bold uppercase tracking-widest border border-white/20 transition"
+          >
+            <span>Mulai Presentasi</span>
+            <span>↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 1: TENTANG SAYA                                                 -->
+    <!-- ===================================================================== -->
+    <section data-slide="1" data-transition="wipe" class="slide-panel hidden my-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[72vh] py-4">
+
+        <!-- Kolom Kiri: Kartu Foto Besar Membulat -->
+        <div class="lg:col-span-5 flex justify-center anim-left">
+          <div
+            data-photo-slot="photo-about"
+            class="photo-dropzone relative group w-full max-w-[400px] aspect-[4/4.6] rounded-[34px] overflow-hidden bg-zinc-900 border border-white/15 shadow-[0_25px_60px_rgba(0,0,0,0.85)]"
+          >
+            <img
+              id="photo-about"
+              src="https://placehold.co/640x740/232329/ffffff?text=FOTO+TENTANG+SAYA"
+              onerror="this.src='https://placehold.co/640x740/232329/ffffff?text=FOTO+DIRI'"
+              alt="Foto Tentang Saya"
+              class="w-full h-full object-cover"
+            />
+            <button
+              type="button"
+              onclick="triggerPhotoUpload('photo-about')"
+              class="opacity-0 group-hover:opacity-100 transition absolute bottom-4 right-4 px-3 py-1.5 rounded-full bg-black/85 text-white text-[11px] font-bold border border-white/25"
+            >
+              📷 Ganti Foto
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Judul Besar TENTANG SAYA + Paragraf Profil -->
+        <div class="lg:col-span-7 space-y-5">
+          <h2 data-editable data-edit-id="about-title" class="anim-top font-display uppercase text-5xl sm:text-7xl lg:text-[84px] leading-none tracking-tight text-white">
+            TENTANG SAYA
+          </h2>
+
+          <p
+            data-editable
+            data-edit-id="about-bio"
+            class="anim-bottom delay-150 text-sm sm:text-base lg:text-[17px] leading-[1.75] text-zinc-200 text-justify font-normal"
+          >
+            Saya merupakan lulusan S1 Teknik Industri Universitas Serang Raya dengan IPK 3,86/4,00 pada tahun 2026. Memiliki pemahaman mengenai perencanaan dan pengendalian produksi, ergonomi, serta manajemen persediaan, didukung pengalaman sebagai Asisten Laboratorium selama dua periode dan Koordinator Laboratorium Ergonomi selama satu periode. Saya memiliki kemampuan dalam mengoordinasikan kegiatan, bekerja sama dalam tim, menyelesaikan permasalahan, serta melakukan pengolahan dan analisis data secara sistematis. Dengan ketertarikan pada peningkatan efektivitas proses kerja, efisiensi operasional, dan produktivitas perusahaan, saya termotivasi untuk terus mengembangkan kompetensi di bidang produksi, rantai pasok, manajemen operasional, pengadaan barang, dan perbaikan berkelanjutan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 2: PENDIDIKAN (Dengan Transisi Sapuan Tinta Cair saat Keluar)   -->
+    <!-- ===================================================================== -->
+    <section data-slide="2" data-transition="ink" class="slide-panel hidden my-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-h-[72vh] py-3">
+
+        <!-- Kolom Kiri: Foto Kelulusan + Gelar & Bidang Kompetensi -->
+        <div class="lg:col-span-5 space-y-5 anim-left">
+          <div
+            data-photo-slot="photo-edu-grad"
+            class="photo-dropzone relative group w-full max-w-[390px] aspect-[16/10] rounded-[26px] overflow-hidden bg-zinc-900 border border-white/15 shadow-2xl"
+          >
+            <img
+              id="photo-edu-grad"
+              src="https://placehold.co/640x400/202026/ffffff?text=FOTO+KELULUSAN+%2F+WISUDA"
+              onerror="this.src='https://placehold.co/640x400/202026/ffffff?text=FOTO+WISUDA'"
+              alt="Foto Kelulusan"
+              class="w-full h-full object-cover"
+            />
+            <button
+              type="button"
+              onclick="triggerPhotoUpload('photo-edu-grad')"
+              class="opacity-0 group-hover:opacity-100 transition absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/85 text-white text-[10px] font-bold border border-white/25"
+            >
+              📷 Ganti Foto
+            </button>
+          </div>
+
+          <div class="space-y-1 text-zinc-100">
+            <h3 data-editable data-edit-id="edu-degree" class="text-xl sm:text-2xl font-extrabold text-white">Sarjana Teknik (S.T.)</h3>
+            <p data-editable data-edit-id="edu-univ" class="text-base sm:text-lg font-medium text-zinc-200">Universitas Serang Raya — Teknik Industri</p>
+            <p data-editable data-edit-id="edu-year" class="text-sm sm:text-base text-zinc-300">2022 – 2026</p>
+            <p data-editable data-edit-id="edu-gpa" class="text-sm sm:text-base font-semibold text-white">IPK 3,86 / 4,00</p>
+          </div>
+
+          <div class="pt-1 space-y-2">
+            <h4 data-editable data-edit-id="edu-comp-title" class="text-base sm:text-lg font-extrabold text-white">Bidang Kompetensi Utama</h4>
+            <ul class="space-y-1.5 text-sm sm:text-base text-zinc-200 list-disc pl-5">
+              <li data-editable data-edit-id="edu-comp-1">Perencanaan dan Pengendalian Produksi</li>
+              <li data-editable data-edit-id="edu-comp-2">Manajemen Rantai Pasok &amp; Logistik</li>
+              <li data-editable data-edit-id="edu-comp-3">Manajemen Pergudangan &amp; Persediaan</li>
+              <li data-editable data-edit-id="edu-comp-4">Pengendalian Mutu &amp; Kualitas</li>
+              <li data-editable data-edit-id="edu-comp-5">Keselamatan dan Kesehatan Kerja (K3)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Judul Besar PENDIDIKAN + Foto Kegiatan Akademik -->
+        <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+          <h2 data-editable data-edit-id="edu-title" class="anim-top font-display uppercase text-6xl sm:text-8xl lg:text-[106px] leading-[0.88] tracking-tight text-white lg:text-right">
+            PENDIDIKAN
+          </h2>
+
+          <div
+            data-photo-slot="photo-edu-activity"
+            class="photo-dropzone anim-bottom delay-150 relative group w-full aspect-[16/10.5] rounded-[34px] overflow-hidden bg-zinc-900 border border-white/15 shadow-2xl"
+          >
+            <img
+              id="photo-edu-activity"
+              src="https://placehold.co/840x540/25252b/ffffff?text=FOTO+KEGIATAN+AKADEMIK+%26+ORGANISASI"
+              onerror="this.src='https://placehold.co/840x540/25252b/ffffff?text=KEGIATAN+KAMPUS'"
+              alt="Foto Kegiatan Akademik"
+              class="w-full h-full object-cover"
+            />
+            <button
+              type="button"
+              onclick="triggerPhotoUpload('photo-edu-activity')"
+              class="opacity-0 group-hover:opacity-100 transition absolute bottom-4 right-4 px-3 py-1.5 rounded-full bg-black/85 text-white text-[11px] font-bold border border-white/25"
+            >
+              📷 Ganti Foto
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 3: KEAHLIAN (Ilustrasi Kepala & Roda Gigi Perkantoran Berputar) -->
+    <!-- ===================================================================== -->
+    <section data-slide="3" data-transition="wipe" class="slide-panel hidden my-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[72vh] py-3">
+
+        <!-- Kolom Kiri: KEAHLIAN NON-TEKNIS, KEAHLIAN TEKNIS, BAHASA -->
+        <div class="lg:col-span-4 space-y-5 anim-left">
+          <div>
+            <h3 class="font-display uppercase text-2xl sm:text-3xl tracking-wide text-white mb-1.5">KEAHLIAN NON-TEKNIS</h3>
+            <ul class="space-y-1 text-sm sm:text-base text-zinc-200 list-disc pl-5">
+              <li data-editable data-edit-id="skill-soft-1">Kepemimpinan &amp; Koordinasi Tim</li>
+              <li data-editable data-edit-id="skill-soft-2">Komunikasi &amp; Presentasi Publik</li>
+              <li data-editable data-edit-id="skill-soft-3">Manajemen Kerja Tim</li>
+              <li data-editable data-edit-id="skill-soft-4">Berpikir Analitis &amp; Sistematis</li>
+              <li data-editable data-edit-id="skill-soft-5">Pemecahan Masalah Operasional</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-display uppercase text-2xl sm:text-3xl tracking-wide text-white mb-1.5">KEAHLIAN TEKNIS</h3>
+            <ul class="space-y-1 text-sm sm:text-base text-zinc-200 list-disc pl-5">
+              <li data-editable data-edit-id="skill-hard-1">Perencanaan dan Pengendalian Produksi</li>
+              <li data-editable data-edit-id="skill-hard-2">Manajemen Rantai Pasok</li>
+              <li data-editable data-edit-id="skill-hard-3">Pengadaan &amp; Pembelian Barang</li>
+              <li data-editable data-edit-id="skill-hard-4">Pengendalian Kualitas Produk</li>
+              <li data-editable data-edit-id="skill-hard-5">Keselamatan dan Kesehatan Kerja (K3)</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-display uppercase text-2xl sm:text-3xl tracking-wide text-white mb-1.5">KEMAMPUAN BAHASA</h3>
+            <ul class="space-y-1 text-sm sm:text-base text-zinc-200 list-disc pl-5">
+              <li data-editable data-edit-id="skill-lang-1">Bahasa Indonesia (Aktif)</li>
+              <li data-editable data-edit-id="skill-lang-2">Bahasa Inggris (Pasif)</li>
+              <li data-editable data-edit-id="skill-lang-3">Bahasa Arab (Pasif)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Kolom Tengah: Ilustrasi Vektor Animasi (Siluet Kepala + Roda Gigi Perkantoran) -->
+        <div class="lg:col-span-4 flex flex-col items-center justify-center gap-7 anim-bottom delay-150">
+          <!-- Ilustrasi Atas: Siluet Kepala + Gelembung Keahlian Melayang -->
+          <div class="relative w-64 h-52 flex items-center justify-center">
+            <svg viewBox="0 0 260 210" class="w-full h-full overflow-visible">
+              <!-- Siluet Kepala -->
+              <path
+                fill="#050507"
+                stroke="#2d2d34"
+                stroke-width="2"
+                d="M115,65 C148,65 170,88 170,118 C170,132 165,143 175,154 L165,162 C164,175 156,184 140,185 L140,202 L92,202 L92,175 C74,165 65,144 65,120 C65,88 86,65 115,65 Z"
+              />
+              <!-- Roda Gigi Berputar di Dalam Kepala -->
+              <g class="spin-gear" style="transform-box: fill-box;">
+                <circle cx="118" cy="112" r="14" fill="none" stroke="#eab308" stroke-width="4" stroke-dasharray="6 4" />
+              </g>
+              <!-- Gelembung Ikon Melayang -->
+              <rect x="44" y="42" width="38" height="24" rx="6" fill="#22c55e" class="float-slow" />
+              <circle cx="56" cy="54" r="2.5" fill="#fff" />
+              <circle cx="63" cy="54" r="2.5" fill="#fff" />
+              <circle cx="70" cy="54" r="2.5" fill="#fff" />
+
+              <rect x="92" y="18" width="32" height="26" rx="6" fill="#ef4444" />
+              <path d="M108 25l2 5h5l-4 3 1.5 5-4.5-3-4.5 3 1.5-5-4-3h5z" fill="#fff" />
+
+              <rect x="136" y="24" width="34" height="24" rx="6" fill="#3b82f6" />
+              <path d="M146 36l5 5 9-9" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+              <rect x="172" y="56" width="36" height="24" rx="6" fill="#f97316" />
+              <circle cx="190" cy="68" r="5" fill="#fff" />
+
+              <!-- Label KEAHLIAN -->
+              <text x="115" y="146" text-anchor="middle" fill="#ffffff" font-family="Anton, sans-serif" font-size="18" letter-spacing="1.2">KEAHLIAN</text>
+            </svg>
+          </div>
+
+          <!-- Ilustrasi Bawah: Ikon Aplikasi Perkantoran (W, X, P) + Roda Gigi Berputar -->
+          <div class="relative w-72 h-44 flex items-center justify-center">
+            <svg viewBox="0 0 300 180" class="w-full h-full overflow-visible">
+              <!-- Roda Gigi Atas -->
+              <g class="spin-gear" style="transform-box: fill-box;">
+                <circle cx="150" cy="34" r="20" fill="none" stroke="#16a34a" stroke-width="7" stroke-dasharray="8 5" />
+                <circle cx="150" cy="34" r="10" fill="#0b0b0b" />
+              </g>
+
+              <!-- Roda Gigi Bawah -->
+              <g class="spin-gear-rev" style="transform-box: fill-box;">
+                <circle cx="150" cy="148" r="22" fill="none" stroke="#15803d" stroke-width="7" stroke-dasharray="8 5" />
+                <circle cx="150" cy="148" r="11" fill="#0b0b0b" />
+              </g>
+
+              <!-- Kartu Pengolah Kata (W) -->
+              <g transform="translate(22, 58)">
+                <rect x="14" y="0" width="56" height="64" rx="8" fill="#2563eb" />
+                <rect x="0" y="14" width="34" height="34" rx="6" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.5" />
+                <text x="17" y="37" text-anchor="middle" fill="#fff" font-weight="900" font-size="18">W</text>
+              </g>
+
+              <!-- Kartu Lembar Kerja (X) -->
+              <g transform="translate(115, 58)">
+                <rect x="14" y="0" width="56" height="64" rx="8" fill="#16a34a" />
+                <rect x="0" y="14" width="34" height="34" rx="6" fill="#15803d" stroke="#4ade80" stroke-width="1.5" />
+                <text x="17" y="37" text-anchor="middle" fill="#fff" font-weight="900" font-size="18">X</text>
+              </g>
+
+              <!-- Kartu Presentasi (P) -->
+              <g transform="translate(208, 58)">
+                <circle cx="42" cy="32" r="31" fill="#ea580c" />
+                <rect x="0" y="14" width="34" height="34" rx="6" fill="#c2410c" stroke="#fdba74" stroke-width="1.5" />
+                <text x="17" y="37" text-anchor="middle" fill="#fff" font-weight="900" font-size="18">P</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Bingkai Foto Melengkung (Arch) dengan Gelembung Dekoratif -->
+        <div class="lg:col-span-4 flex justify-center anim-right delay-200">
+          <div class="relative">
+            <!-- Gelembung dekoratif di sekitar bingkai foto -->
+            <span class="float-slow absolute -top-4 -left-4 w-10 h-10 rounded-full bg-zinc-400/50 blur-[1px]"></span>
+            <span class="float-slow absolute bottom-8 -left-6 w-7 h-7 rounded-full bg-zinc-300/60"></span>
+            <span class="float-slow absolute top-10 -right-5 w-8 h-8 rounded-full bg-zinc-500/60"></span>
+
+            <div
+              data-photo-slot="photo-skills"
+              class="photo-dropzone relative group w-64 sm:w-72 h-80 sm:h-96 rounded-t-full rounded-b-[28px] overflow-hidden border-2 border-white/20 bg-zinc-900 shadow-2xl"
+            >
+              <img
+                id="photo-skills"
+                src="https://placehold.co/540x720/26262c/ffffff?text=FOTO+KEAHLIAN+%2F+KAMPUS"
+                onerror="this.src='https://placehold.co/540x720/26262c/ffffff?text=FOTO+KEAHLIAN'"
+                alt="Foto Keahlian"
+                class="w-full h-full object-cover"
+              />
+              <button
+                type="button"
+                onclick="triggerPhotoUpload('photo-skills')"
+                class="opacity-0 group-hover:opacity-100 transition absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/85 text-white text-[10px] font-bold border border-white/25 whitespace-nowrap"
+              >
+                📷 Ganti Foto
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 4: PEMBATAS PENGALAMAN                                          -->
+    <!-- ===================================================================== -->
+    <section data-slide="4" data-transition="wipe" class="slide-panel hidden my-auto w-full">
+      <div class="min-h-[72vh] flex flex-col items-center justify-center text-center px-4">
+        <h2
+          data-editable
+          data-edit-id="exp-divider-title"
+          class="anim-hero-title font-display uppercase text-6xl sm:text-8xl md:text-9xl lg:text-[138px] leading-none tracking-tight text-white select-none"
+        >
+          PENGALAMAN
+        </h2>
+
+        <p
+          data-editable
+          data-edit-id="exp-divider-quote"
+          class="anim-bottom delay-200 mt-5 max-w-2xl text-sm sm:text-lg lg:text-xl italic text-zinc-200 leading-relaxed"
+        >
+          “Efisiensi berawal dari pemahaman mendalam pada setiap proses kerja, sedangkan perbaikan berkelanjutan mengubah setiap pengalaman menjadi kemajuan yang bermakna.”
+        </p>
+
+        <div class="anim-bottom delay-300 mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onclick="goToSlide(5)"
+            class="px-5 py-2.5 rounded-full bg-white text-black text-xs font-extrabold uppercase tracking-wider hover:bg-zinc-200 transition"
+          >
+            01. Pengalaman Laboratorium →
+          </button>
+          <button
+            type="button"
+            onclick="goToSlide(6)"
+            class="px-5 py-2.5 rounded-full bg-white/10 text-white text-xs font-extrabold uppercase tracking-wider border border-white/20 hover:bg-white/20 transition"
+          >
+            02. Folder Dokumentasi →
+          </button>
+          <button
+            type="button"
+            onclick="goToSlide(7)"
+            class="px-5 py-2.5 rounded-full bg-white/10 text-white text-xs font-extrabold uppercase tracking-wider border border-white/20 hover:bg-white/20 transition"
+          >
+            03. Pengalaman Magang →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 5: PENGALAMAN LABORATORIUM                                      -->
+    <!-- ===================================================================== -->
+    <section data-slide="5" data-transition="wipe" class="slide-panel hidden my-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-h-[72vh] py-3">
+
+        <!-- Kolom Kiri: Foto Tim Laboratorium + Rincian Kegiatan -->
+        <div class="lg:col-span-7 space-y-4 anim-left">
+          <div
+            data-photo-slot="photo-lab-team"
+            class="photo-dropzone relative group w-full aspect-[16/9] rounded-[28px] overflow-hidden bg-zinc-900 border border-white/15 shadow-2xl"
+          >
+            <img
+              id="photo-lab-team"
+              src="https://placehold.co/860x480/1e1e24/ffffff?text=TIM+ASISTEN+LABORATORIUM"
+              onerror="this.src='https://placehold.co/860x480/1e1e24/ffffff?text=TIM+LABORATORIUM'"
+              alt="Tim Asisten Laboratorium"
+              class="w-full h-full object-cover"
+            />
+            <button
+              type="button"
+              onclick="triggerPhotoUpload('photo-lab-team')"
+              class="opacity-0 group-hover:opacity-100 transition absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/85 text-white text-[10px] font-bold border border-white/25"
+            >
+              📷 Ganti Foto
+            </button>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <h3 data-editable data-edit-id="lab-univ" class="text-xl sm:text-2xl font-black uppercase tracking-wide text-white">
+              UNIVERSITAS SERANG RAYA
+            </h3>
+            <p data-editable data-edit-id="lab-role" class="text-xs sm:text-sm font-semibold text-zinc-300">
+              Koordinator Asisten Laboratorium (Paruh Waktu) | September 2023 – Agustus 2025
+            </p>
+            <p data-editable data-edit-id="lab-desc" class="text-xs sm:text-sm lg:text-[15px] leading-relaxed text-zinc-200 text-justify">
+              Berperan dalam mengoordinasikan dan mendukung kegiatan laboratorium melalui pendampingan mahasiswa dalam pelaksanaan praktikum serta pemberian asistensi untuk membantu pemahaman materi. Turut menjaga ketersediaan dan kondisi peralatan mesin, serta fasilitas pendukung laboratorium. Selain itu, menyusun modul-modul praktikum sebagai panduan pelaksanaan kegiatan laboratorium.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Judul PENGALAMAN LABORATORIUM + Foto Koordinator -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+          <h2 data-editable data-edit-id="lab-title" class="anim-top font-display uppercase text-5xl sm:text-6xl lg:text-[72px] leading-[0.92] tracking-tight text-white">
+            PENGALAMAN<br />LABORATORIUM
+          </h2>
+
+          <div
+            data-photo-slot="photo-lab-portrait"
+            class="photo-dropzone anim-bottom delay-150 relative group w-full max-w-[360px] aspect-[4/4.6] rounded-[32px] overflow-hidden bg-zinc-900 border border-white/15 shadow-2xl"
+          >
+            <img
+              id="photo-lab-portrait"
+              src="https://placehold.co/560x640/24242a/ffffff?text=KOORDINATOR+LABORATORIUM"
+              onerror="this.src='https://placehold.co/560x640/24242a/ffffff?text=FOTO+KOORDINATOR'"
+              alt="Koordinator Laboratorium"
+              class="w-full h-full object-cover"
+            />
+            <button
+              type="button"
+              onclick="triggerPhotoUpload('photo-lab-portrait')"
+              class="opacity-0 group-hover:opacity-100 transition absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/85 text-white text-[10px] font-bold border border-white/25"
+            >
+              📷 Ganti Foto
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 6: DOKUMENTASI (Tampilan Folder Bertingkat + Foto Ekstra)       -->
+    <!-- ===================================================================== -->
+    <section data-slide="6" data-transition="gear" class="slide-panel hidden my-auto w-full">
+      <div class="anim-folder relative w-full min-h-[72vh] flex flex-col justify-center py-2">
+
+        <!-- Tab Atas Folder Bertingkat -->
+        <div class="relative flex items-end justify-between flex-wrap gap-2">
+          <div class="flex items-end">
+            <!-- Tab Depan Aktif: LABORATORIUM -> -->
+            <div class="z-20 bg-folderLight text-black px-5 sm:px-9 py-3 sm:py-3.5 rounded-t-[26px] flex items-center gap-3 sm:gap-7 shadow">
+              <span class="text-xs sm:text-lg font-bold tracking-wider uppercase">LABORATORIUM</span>
+              <span class="text-base sm:text-xl font-light">→</span>
+            </div>
+
+            <!-- Tab Belakang: PENGALAMAN -> -->
+            <button
+              type="button"
+              onclick="goToSlide(7)"
+              class="-ml-4 z-10 bg-folderDark hover:bg-zinc-500 text-black px-5 sm:px-9 py-3 sm:py-3.5 rounded-t-[26px] flex items-center gap-3 sm:gap-7 transition"
+              title="Lanjut ke Pengalaman Magang"
+            >
+              <span class="text-xs sm:text-lg font-bold tracking-wider uppercase">PENGALAMAN</span>
+              <span class="text-base sm:text-xl font-light">→</span>
+            </button>
+          </div>
+
+          <!-- Tombol Tambah Foto Dokumentasi Ekstra -->
+          <button
+            type="button"
+            onclick="addExtraDocumentationPhoto()"
+            class="mb-1.5 px-3.5 py-1.5 rounded-full bg-white text-black hover:bg-zinc-200 text-xs font-extrabold uppercase tracking-wider shadow transition"
+          >
+            + Tambah Foto Dokumentasi
+          </button>
+        </div>
+
+        <!-- Badan Utama Folder Abu-abu Terang -->
+        <div class="relative z-20 bg-folderLight text-black rounded-tr-[28px] rounded-br-[28px] rounded-bl-none p-4 sm:p-6 shadow-2xl space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+
+            <!-- Kartu 1: Foto Tim Besar Kiri -->
+            <div
+              data-photo-slot="photo-doc-1"
+              class="photo-dropzone md:col-span-4 relative group rounded-[22px] overflow-hidden bg-zinc-800 aspect-[4/3.6] cursor-pointer"
+              onclick="openDocModal('Tim Asisten Laboratorium', 'Dokumentasi kebersamaan tim asisten laboratorium Teknik Industri.', document.getElementById('photo-doc-1').src)"
+            >
+              <img
+                id="photo-doc-1"
+                src="https://placehold.co/560x500/27272a/ffffff?text=DOKUMENTASI+TIM+LABORATORIUM"
+                onerror="this.src='https://placehold.co/560x500/27272a/ffffff?text=DOKUMENTASI+1'"
+                alt="Dokumentasi 1"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              />
+              <button
+                type="button"
+                onclick="event.stopPropagation(); triggerPhotoUpload('photo-doc-1');"
+                class="opacity-0 group-hover:opacity-100 transition absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 text-white text-[10px] font-bold"
+              >
+                📷 Ganti
+              </button>
+            </div>
+
+            <!-- Kartu 2 & 3: Dua Foto Bertumpuk di Tengah -->
+            <div class="md:col-span-5 flex flex-col gap-4 justify-between">
+              <div
+                data-photo-slot="photo-doc-2"
+                class="photo-dropzone relative group rounded-[22px] overflow-hidden bg-zinc-800 aspect-[16/8.2] cursor-pointer"
+                onclick="openDocModal('Fasilitas & Ruang Komputer Laboratorium', 'Kesiapan ruang praktikum dan perangkat simulasi ergonomika.', document.getElementById('photo-doc-2').src)"
+              >
+                <img
+                  id="photo-doc-2"
+                  src="https://placehold.co/640x330/2e2e34/ffffff?text=RUANG+PRAKTIKUM+%26+KOMPUTER"
+                  onerror="this.src='https://placehold.co/640x330/2e2e34/ffffff?text=DOKUMENTASI+2'"
+                  alt="Dokumentasi 2"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                />
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); triggerPhotoUpload('photo-doc-2');"
+                  class="opacity-0 group-hover:opacity-100 transition absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/80 text-white text-[10px] font-bold"
+                >
+                  📷 Ganti
+                </button>
+              </div>
+
+              <div
+                data-photo-slot="photo-doc-3"
+                class="photo-dropzone relative group rounded-[22px] overflow-hidden bg-zinc-800 aspect-[16/8.2] cursor-pointer"
+                onclick="openDocModal('Pendampingan Praktikum Mahasiswa', 'Asistensi pengukuran dan penggunaan alat praktikum di laboratorium.', document.getElementById('photo-doc-3').src)"
+              >
+                <img
+                  id="photo-doc-3"
+                  src="https://placehold.co/640x330/242429/ffffff?text=PENDAMPINGAN+ALAT+PRAKTIKUM"
+                  onerror="this.src='https://placehold.co/640x330/242429/ffffff?text=DOKUMENTASI+3'"
+                  alt="Dokumentasi 3"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                />
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); triggerPhotoUpload('photo-doc-3');"
+                  class="opacity-0 group-hover:opacity-100 transition absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/80 text-white text-[10px] font-bold"
+                >
+                  📷 Ganti
+                </button>
+              </div>
+            </div>
+
+            <!-- Kartu 4: Kartu Identitas Asisten Laboratorium -->
+            <div
+              data-photo-slot="photo-doc-badge"
+              class="photo-dropzone md:col-span-3 relative group rounded-[22px] overflow-hidden bg-gradient-to-br from-sky-200 via-white to-blue-100 border border-black/15 p-4 flex flex-col justify-between shadow-inner cursor-pointer"
+              onclick="openDocModal('Kartu Identitas Koordinator Asisten Laboratorium', 'Kartu identitas resmi Tim Asisten Laboratorium Teknik Industri.', document.getElementById('photo-doc-badge').src)"
+            >
+              <div class="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-blue-900">
+                <span>TIM ASISTEN LAB</span>
+                <span class="px-2 py-0.5 rounded bg-red-600 text-white">2025</span>
+              </div>
+
+              <div class="my-2 mx-auto w-28 h-32 rounded-2xl overflow-hidden border-2 border-blue-900/20 bg-zinc-200 shadow relative">
+                <img
+                  id="photo-doc-badge"
+                  src="https://placehold.co/300x340/1e3a8a/ffffff?text=FOTO+KARTU+IDENTITAS"
+                  onerror="this.src='https://placehold.co/300x340/1e3a8a/ffffff?text=FOTO+KARTU'"
+                  alt="Foto Kartu Identitas"
+                  class="w-full h-full object-cover"
+                />
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); triggerPhotoUpload('photo-doc-badge');"
+                  class="opacity-0 group-hover:opacity-100 transition absolute bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-black/85 text-white text-[9px] font-bold whitespace-nowrap"
+                >
+                  📷 Ganti
+                </button>
+              </div>
+
+              <div class="text-center">
+                <p data-editable data-edit-id="badge-name" class="text-xs font-black uppercase text-zinc-900">ADE AGE FIDIANTO</p>
+                <p data-editable data-edit-id="badge-dept" class="text-[10px] font-bold text-blue-800">Teknik Industri</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Baris Foto Dokumentasi Ekstra (Muncul saat pengguna menambahkan foto baru) -->
+          <div id="extraDocsGrid" class="hidden grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-2 border-t border-black/15"></div>
+        </div>
+
+        <!-- Tab Bawah Folder: DOKUMENTASI -> + Keterangan Jabatan -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="bg-folderLight text-black px-6 sm:px-10 py-3 rounded-b-[26px] flex items-center gap-4 sm:gap-8 shadow">
+            <span class="text-sm sm:text-xl font-bold tracking-wider uppercase">DOKUMENTASI</span>
+            <span class="text-lg sm:text-2xl font-light">→</span>
+          </div>
+
+          <p data-editable data-edit-id="doc-caption" class="text-xs sm:text-base font-bold text-zinc-200 pr-2">
+            Koordinator Asisten Laboratorium
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 7: PENGALAMAN MAGANG                                            -->
+    <!-- ===================================================================== -->
+    <section data-slide="7" data-transition="wipe" class="slide-panel hidden my-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-h-[72vh] py-3">
+
+        <!-- Kolom Kiri: Judul Besar PENGALAMAN MAGANG + Foto Area Industri -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-5">
+          <h2 data-editable data-edit-id="intern-title" class="anim-top font-display uppercase text-5xl sm:text-7xl lg:text-[80px] leading-[0.92] tracking-tight text-white">
+            PENGALAMAN<br />MAGANG
+          </h2>
+
+          <div
+            data-photo-slot="photo-intern-plant"
+            class="photo-dropzone anim-left delay-150 relative group w-full aspect-[16/10.5] rounded-[30px] overflow-hidden bg-zinc-900 border border-white/15 shadow-2xl"
+          >
+            <img
+              id="photo-intern-plant"
+              src="https://placehold.co/820x520/232329/ffffff?text=AREA+PRODUKSI+%26+LABORATORIUM+INDUSTRI"
+              onerror="this.src='https://placehold.co/820x520/232329/ffffff?text=AREA+INDUSTRI'"
+              alt="Area Produksi Industri"
+              class="w-full h-full object-cover"
+            />
+            <button
+              type="button"
+              onclick="triggerPhotoUpload('photo-intern-plant')"
+              class="opacity-0 group-hover:opacity-100 transition absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/85 text-white text-[10px] font-bold border border-white/25"
+            >
+              📷 Ganti Foto
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Foto Kegiatan Magang + Rincian PT. ARCHROMA INDONESIA -->
+        <div class="lg:col-span-6 space-y-4 anim-right delay-150">
+          <div
+            data-photo-slot="photo-intern-portrait"
+            class="photo-dropzone relative group w-full max-w-[440px] aspect-[16/11] rounded-[30px] overflow-hidden bg-zinc-900 border border-white/15 shadow-2xl"
+          >
+            <img
+              id="photo-intern-portrait"
+              src="https://placehold.co/720x480/27272e/ffffff?text=FOTO+KEGIATAN+MAGANG"
+              onerror="this.src='https://placehold.co/720x480/27272e/ffffff?text=FOTO+MAGANG'"
+              alt="Foto Kegiatan Magang"
+              class="w-full h-full object-cover"
+            />
+            <button
+              type="button"
+              onclick="triggerPhotoUpload('photo-intern-portrait')"
+              class="opacity-0 group-hover:opacity-100 transition absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/85 text-white text-[10px] font-bold border border-white/25"
+            >
+              📷 Ganti Foto
+            </button>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <h3 data-editable data-edit-id="intern-company" class="text-xl sm:text-2xl font-black uppercase tracking-wide text-white">
+              PT. ARCHROMA INDONESIA
+            </h3>
+            <p data-editable data-edit-id="intern-role" class="text-xs sm:text-sm font-semibold text-zinc-300">
+              Peserta Magang Industri | Cilegon, Indonesia | Agustus 2025
+            </p>
+            <p data-editable data-edit-id="intern-desc" class="text-xs sm:text-sm lg:text-[15px] leading-relaxed text-zinc-200 text-justify">
+              Terlibat dalam aktivitas produksi dengan memastikan pelaksanaan proses berjalan secara efektif dan sesuai standar operasional yang ditetapkan. Turut melakukan pengendalian mutu untuk menjaga konsistensi kualitas produk serta membantu aktivitas manajemen pergudangan, mulai dari penerimaan, penyimpanan, pengambilan, hingga pengeluaran barang. Selain itu, melaksanakan pengolahan limbah produksi sesuai standar lingkungan yang berlaku.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE 8: KONTAK                                                       -->
+    <!-- ===================================================================== -->
+    <section data-slide="8" data-transition="wipe" class="slide-panel hidden my-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[72vh] py-4">
+        <div class="lg:col-span-5 space-y-5 anim-left">
+          <h2 class="font-display uppercase text-6xl sm:text-8xl leading-none tracking-tight text-white">
+            KONTAK
+          </h2>
+          <p data-editable data-edit-id="contact-intro" class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+            Tertarik berdiskusi mengenai peluang kerja di bidang Perencanaan Produksi, Rantai Pasok, Pengendalian Mutu, atau Operasional pada tahun 2026? Silakan hubungi saya melalui informasi berikut.
+          </p>
+
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-panel border border-white/15 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-zinc-400">Surel (Email)</p>
+                <p id="contactEmailText" data-editable data-edit-id="contact-email" class="text-sm font-bold text-white">adeage.fidianto@contoh.co.id</p>
+              </div>
+              <button
+                type="button"
+                onclick="copyText(document.getElementById('contactEmailText').textContent.trim())"
+                class="px-3.5 py-1.5 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-extrabold transition"
+              >
+                Salin
+              </button>
+            </div>
+
+            <div class="rounded-2xl bg-panel border border-white/15 p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-zinc-400">WhatsApp / Telepon</p>
+                <p id="contactPhoneText" data-editable data-edit-id="contact-phone" class="text-sm font-bold text-white">+62 812-3456-7890</p>
+              </div>
+              <button
+                type="button"
+                onclick="copyText(document.getElementById('contactPhoneText').textContent.trim())"
+                class="px-3.5 py-1.5 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-extrabold transition"
+              >
+                Salin
+              </button>
+            </div>
+
+            <div class="rounded-2xl bg-panel border border-white/15 p-4">
+              <p class="text-[11px] uppercase tracking-wider text-zinc-400">Media Sosial &amp; Domisili</p>
+              <p data-editable data-edit-id="contact-location" class="text-sm font-bold text-white">@adeagefidianto • Cilegon / Serang, Banten</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-[28px] bg-panel border border-white/15 p-6 sm:p-8 anim-right delay-150">
+          <h3 class="font-display uppercase text-2xl sm:text-3xl tracking-wide text-white mb-4">
+            KIRIM PESAN LANGSUNG
+          </h3>
+          <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="senderName" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Nama Lengkap</label>
+                <input
+                  id="senderName"
+                  type="text"
+                  required
+                  placeholder="Nama perekrut atau instansi"
+                  class="w-full rounded-xl bg-card border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white"
+                />
+              </div>
+              <div>
+                <label for="senderEmail" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Alamat Surel</label>
+                <input
+                  id="senderEmail"
+                  type="email"
+                  required
+                  placeholder="rekrutmen@perusahaan.co.id"
+                  class="w-full rounded-xl bg-card border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="senderMessage" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Isi Pesan</label>
+              <textarea
+                id="senderMessage"
+                rows="4"
+                required
+                placeholder="Tuliskan pesan, tawaran kerja sama, atau undangan wawancara..."
+                class="w-full rounded-xl bg-card border border-white/15 px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-xl bg-white hover:bg-zinc-200 text-black text-xs font-black uppercase tracking-widest transition active:scale-95"
+              >
+                Kirim Pesan
+              </button>
+              <span id="formFeedback" class="text-xs font-semibold text-emerald-400 hidden"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- BILAH BAWAH: INDIKATOR TITIK & TOMBOL NAVIGASI PONSEL                 -->
+    <!-- ===================================================================== -->
+    <footer class="pt-4 pb-1 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10">
+      <!-- 9 Titik Progres Halaman -->
+      <div id="slideDots" class="flex items-center gap-2" role="tablist" aria-label="Indikator Halaman">
+        <button type="button" onclick="goToSlide(0)" aria-label="Halaman 1" class="dot-btn w-7 h-2 rounded-full bg-white transition-all"></button>
+        <button type="button" onclick="goToSlide(1)" aria-label="Halaman 2" class="dot-btn w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+        <button type="button" onclick="goToSlide(2)" aria-label="Halaman 3" class="dot-btn w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+        <button type="button" onclick="goToSlide(3)" aria-label="Halaman 4" class="dot-btn w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+        <button type="button" onclick="goToSlide(4)" aria-label="Halaman 5" class="dot-btn w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+        <button type="button" onclick="goToSlide(5)" aria-label="Halaman 6" class="dot-btn w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+        <button type="button" onclick="goToSlide(6)" aria-label="Halaman 7" class="dot-btn w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+        <button type="button" onclick="goToSlide(7)" aria-label="Halaman 8" class="dot-btn w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+        <button type="button" onclick="goToSlide(8)" aria-label="Halaman 9" class="dot-btn w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+      </div>
+
+      <!-- Petunjuk Pintasan & Tombol Sebelumnya/Berikutnya untuk Ponsel -->
+      <div class="flex items-center gap-2.5">
+        <span class="hidden md:inline text-[11px] text-zinc-400">Gulir layar / tombol panah / geser untuk berpindah halaman</span>
+        <button
+          type="button"
+          onclick="prevSlide()"
+          class="md:hidden px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-bold uppercase"
+        >
+          ↑ Sebelumnya
+        </button>
+        <button
+          type="button"
+          onclick="nextSlide()"
+          class="md:hidden px-3.5 py-1.5 rounded-full bg-white text-black text-xs font-bold uppercase"
+        >
+          ↓ Berikutnya
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Input Berkas Tersembunyi untuk Mengganti atau Menambah Foto -->
+  <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+  <input id="extraDocFileInput" type="file" accept="image/*" multiple class="hidden" />
+
+  <!-- ======================================================================= -->
+  <!-- MODAL PRATINJAU DOKUMENTASI                                             -->
+  <!-- ======================================================================= -->
+  <div id="docModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="max-w-2xl w-full rounded-3xl bg-panel border border-white/20 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <h4 id="docModalTitle" class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white"></h4>
+        <button
+          type="button"
+          onclick="closeDocModal()"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
+          aria-label="Tutup Pratinjau"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="aspect-video w-full bg-zinc-950">
+        <img id="docModalImg" src="" alt="Pratinjau Dokumentasi" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-5 flex items-center justify-between gap-4">
+        <p id="docModalDesc" class="text-xs sm:text-sm text-zinc-300"></p>
+        <button
+          type="button"
+          onclick="closeDocModal()"
+          class="px-4 py-2 rounded-xl bg-white text-black text-xs font-extrabold uppercase shrink-0"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL PENGELOLA FOTO (100% Bahasa Indonesia)                            -->
+  <!-- ======================================================================= -->
+  <div id="photoManagerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="max-w-4xl w-full max-h-[88vh] flex flex-col rounded-3xl bg-panel border border-white/20 overflow-hidden shadow-2xl">
+      <!-- Kepala Modal -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-white/10 bg-zinc-900/90">
+        <div>
+          <h3 class="text-base sm:text-lg font-black uppercase tracking-wider text-white">Pengelola Foto Portofolio</h3>
+          <p class="text-xs text-zinc-400">Klik "Ganti Foto" pada kartu di bawah atau tarik langsung berkas gambar ke bingkai foto mana saja.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="resetAllPhotosAndText()"
+            class="px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white border border-red-500/40 text-xs font-extrabold uppercase transition"
+          >
+            Reset Semua
+          </button>
+          <button
+            type="button"
+            onclick="closePhotoManagerModal()"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
+            aria-label="Tutup Pengelola Foto"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Daftar Slot Foto Utama & Foto Dokumentasi Ekstra -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <div id="photoSlotsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+
+        <!-- Bagian Foto Dokumentasi Ekstra -->
+        <div class="pt-4 border-t border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-extrabold uppercase tracking-wider text-white">Foto Dokumentasi Ekstra</h4>
+              <p class="text-xs text-zinc-400">Tambahkan foto kegiatan tambahan yang akan tampil di dalam Folder Dokumentasi (Halaman 07).</p>
+            </div>
+            <button
+              type="button"
+              onclick="addExtraDocumentationPhoto()"
+              class="px-4 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-extrabold uppercase transition shrink-0"
+            >
+              + Tambah Foto Ekstra
+            </button>
+          </div>
+
+          <div id="modalExtraDocsList" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Melayang (Pengganti alert()) -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 hidden rounded-2xl bg-white text-black px-4 py-2.5 text-xs font-extrabold shadow-2xl"
+  ></div>
+
+  <script>
+    /**
+     * Mesin Navigasi Slide, Animasi Transisi, Penyimpanan Lokal, dan Pengelola Foto
+     * Seluruh antarmuka dan pesan sistem dalam Bahasa Indonesia.
+     */
+    const totalSlides = 9;
+    let currentSlide = 0;
+    let isTransitioning = false;
+    let isEditMode = false;
+    let touchStartY = 0;
+    let wheelCooldown = false;
+    let activePhotoTargetId = null;
+
+    const STORAGE_PHOTOS_KEY = 'portofolio_2026_foto_v1';
+    const STORAGE_TEXT_KEY = 'portofolio_2026_teks_v1';
+    const STORAGE_EXTRA_DOCS_KEY = 'portofolio_2026_ekstra_v1';
+
+    // Daftar semua slot foto utama beserta label Bahasa Indonesia
+    const photoSlotCatalog = [
+      { id: 'photo-hero', label: '01. Foto Profil Utama (Beranda)', defaultSrc: 'https://placehold.co/520x740/1b1b20/ffffff?text=FOTO+UTAMA+PROFIL' },
+      { id: 'photo-about', label: '02. Foto Tentang Saya', defaultSrc: 'https://placehold.co/640x740/232329/ffffff?text=FOTO+TENTANG+SAYA' },
+      { id: 'photo-edu-grad', label: '03. Foto Kelulusan / Wisuda', defaultSrc: 'https://placehold.co/640x400/202026/ffffff?text=FOTO+KELULUSAN+%2F+WISUDA' },
+      { id: 'photo-edu-activity', label: '04. Foto Kegiatan Akademik', defaultSrc: 'https://placehold.co/840x540/25252b/ffffff?text=FOTO+KEGIATAN+AKADEMIK+%26+ORGANISASI' },
+      { id: 'photo-skills', label: '05. Foto Halaman Keahlian', defaultSrc: 'https://placehold.co/540x720/26262c/ffffff?text=FOTO+KEAHLIAN+%2F+KAMPUS' },
+      { id: 'photo-lab-team', label: '06. Foto Tim Laboratorium', defaultSrc: 'https://placehold.co/860x480/1e1e24/ffffff?text=TIM+ASISTEN+LABORATORIUM' },
+      { id: 'photo-lab-portrait', label: '07. Foto Koordinator Lab', defaultSrc: 'https://placehold.co/560x640/24242a/ffffff?text=KOORDINATOR+LABORATORIUM' },
+      { id: 'photo-doc-1', label: '08. Dokumentasi Utama 1', defaultSrc: 'https://placehold.co/560x500/27272a/ffffff?text=DOKUMENTASI+TIM+LABORATORIUM' },
+      { id: 'photo-doc-2', label: '09. Dokumentasi Utama 2', defaultSrc: 'https://placehold.co/640x330/2e2e34/ffffff?text=RUANG+PRAKTIKUM+%26+KOMPUTER' },
+      { id: 'photo-doc-3', label: '10. Dokumentasi Utama 3', defaultSrc: 'https://placehold.co/640x330/242429/ffffff?text=PENDAMPINGAN+ALAT+PRAKTIKUM' },
+      { id: 'photo-doc-badge', label: '11. Foto Kartu Identitas', defaultSrc: 'https://placehold.co/300x340/1e3a8a/ffffff?text=FOTO+KARTU+IDENTITAS' },
+      { id: 'photo-intern-plant', label: '12. Foto Area Pabrik / Industri', defaultSrc: 'https://placehold.co/820x520/232329/ffffff?text=AREA+PRODUKSI+%26+LABORATORIUM+INDUSTRI' },
+      { id: 'photo-intern-portrait', label: '13. Foto Kegiatan Magang', defaultSrc: 'https://placehold.co/720x480/27272e/ffffff?text=FOTO+KEGIATAN+MAGANG' },
+    ];
+
+    let extraDocsList = [];
+
+    /**
+     * Berpindah antar slide dengan animasi transisi khusus:
+     * - Masuk ke Slide 3 (Keahlian): Sapuan Tinta Cair SVG
+     * - Masuk ke Slide 7 (Pengalaman Magang): Transisi Roda Gigi Industri
+     * - Slide lainnya: Sapuan Metalik Horizontal
+     */
+    function goToSlide(targetIndex) {
+      if (isTransitioning) return;
+      if (targetIndex < 0) targetIndex = totalSlides - 1;
+      if (targetIndex >= totalSlides) targetIndex = 0;
+      if (targetIndex === currentSlide) return;
+
+      isTransitioning = true;
+      const slides = document.querySelectorAll('[data-slide]');
+      const outgoing = slides[currentSlide];
+      const transitionType = outgoing ? outgoing.getAttribute('data-transition') : 'wipe';
+
+      const swapPanels = () => {
+        slides.forEach((s, i) => {
+          if (i === targetIndex) {
+            s.classList.remove('hidden');
+            s.classList.remove('slide-active');
+            void s.offsetWidth;
+            s.classList.add('slide-active');
+          } else {
+            s.classList.add('hidden');
+            s.classList.remove('slide-active');
+          }
+        });
+
+        currentSlide = targetIndex;
+        updateNavHighlight();
+        updateDotsAndCounter();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      if (transitionType === 'ink' || targetIndex === 3) {
+        const inkOverlay = document.getElementById('inkSplashOverlay');
+        const inkSvg = document.getElementById('inkSplashSvg');
+        inkOverlay.classList.remove('hidden');
+        inkOverlay.classList.add('flex');
+        inkSvg.classList.remove('run-ink-splash');
+        void inkSvg.offsetWidth;
+        inkSvg.classList.add('run-ink-splash');
+
+        setTimeout(swapPanels, 320);
+        setTimeout(() => {
+          inkOverlay.classList.add('hidden');
+          inkOverlay.classList.remove('flex');
+          isTransitioning = false;
+        }, 780);
+      } else if (transitionType === 'gear' || targetIndex === 7) {
+        const gearOverlay = document.getElementById('gearWipeOverlay');
+        gearOverlay.classList.remove('hidden');
+        gearOverlay.classList.add('flex');
+        gearOverlay.classList.remove('run-gear-wipe');
+        void gearOverlay.offsetWidth;
+        gearOverlay.classList.add('run-gear-wipe');
+
+        setTimeout(swapPanels, 310);
+        setTimeout(() => {
+          gearOverlay.classList.add('hidden');
+          gearOverlay.classList.remove('flex');
+          isTransitioning = false;
+        }, 720);
+      } else {
+        const wipe = document.getElementById('wipeOverlay');
+        wipe.classList.remove('hidden', 'run-horizontal-wipe');
+        void wipe.offsetWidth;
+        wipe.classList.add('run-horizontal-wipe');
+
+        setTimeout(swapPanels, 270);
+        setTimeout(() => {
+          wipe.classList.add('hidden');
+          isTransitioning = false;
+        }, 620);
+      }
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlide - 1);
+    }
+
+    /**
+     * Menandai tautan navigasi atas sesuai halaman aktif
+     */
+    function updateNavHighlight() {
+      const mappedNav = currentSlide >= 4 && currentSlide <= 7 ? 4 : currentSlide;
+
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const navIdx = Number(btn.getAttribute('data-nav'));
+        if (navIdx === mappedNav) {
+          btn.classList.remove('border-transparent', 'text-zinc-500');
+          btn.classList.add('border-black', 'text-black');
+        } else {
+          btn.classList.remove('border-black', 'text-black');
+          btn.classList.add('border-transparent', 'text-zinc-500');
+        }
+      });
+    }
+
+    /**
+     * Memperbarui indikator titik bawah dan penghitung halaman kanan
+     */
+    function updateDotsAndCounter() {
+      document.querySelectorAll('.dot-btn').forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.classList.remove('w-2', 'bg-white/30');
+          dot.classList.add('w-7', 'bg-white');
+        } else {
+          dot.classList.remove('w-7', 'bg-white');
+          dot.classList.add('w-2', 'bg-white/30');
+        }
+      });
+
+      const counter = document.getElementById('slideCounter');
+      if (counter) {
+        counter.textContent = `${String(currentSlide + 1).padStart(2, '0')}/${String(totalSlides).padStart(2, '0')}`;
+      }
+    }
+
+    /**
+     * Mengaktifkan / Menonaktifkan Mode Edit Teks Langsung & Menyimpannya ke localStorage
+     */
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      document.body.classList.toggle('edit-mode', isEditMode);
+      const btn = document.getElementById('editModeBtn');
+
+      document.querySelectorAll('[data-editable]').forEach((el) => {
+        el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+      });
+
+      if (isEditMode) {
+        btn.classList.remove('bg-zinc-100', 'text-zinc-900');
+        btn.classList.add('bg-amber-400', 'text-black', 'border-amber-500');
+        btn.textContent = '✓ Selesai Edit';
+        showToast('Mode Edit Aktif: Klik teks mana saja untuk mengubahnya.');
+      } else {
+        saveAllEditedTexts();
+        btn.classList.add('bg-zinc-100', 'text-zinc-900');
+        btn.classList.remove('bg-amber-400', 'text-black', 'border-amber-500');
+        btn.textContent = '✎ Edit Teks';
+        showToast('Perubahan teks berhasil disimpan.');
+      }
+    }
+
+    function saveAllEditedTexts() {
+      try {
+        const textMap = {};
+        document.querySelectorAll('[data-edit-id]').forEach((el) => {
+          textMap[el.getAttribute('data-edit-id')] = el.innerHTML;
+        });
+        localStorage.setItem(STORAGE_TEXT_KEY, JSON.stringify(textMap));
+      } catch (err) {
+        // Abaikan jika penyimpanan lokal penuh
+      }
+    }
+
+    function restoreSavedTexts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_TEXT_KEY);
+        if (!raw) return;
+        const textMap = JSON.parse(raw);
+        document.querySelectorAll('[data-edit-id]').forEach((el) => {
+          const key = el.getAttribute('data-edit-id');
+          if (textMap[key]) {
+            el.innerHTML = textMap[key];
+          }
+        });
+      } catch (err) {
+        // Abaikan jika gagal memuat teks
+      }
+    }
+
+    /**
+     * Mengompres dan Menyimpan Gambar ke localStorage agar Tahan Muat Ulang
+     */
+    function processAndApplyImage(file, targetImgId, onComplete) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Silakan pilih berkas gambar yang valid.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const rawDataUrl = ev.target.result;
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          // Perkecil dimensi maksimum ke 1100px agar ringan disimpan di browser
+          const maxDim = 1100;
+          let w = tempImg.width;
+          let h = tempImg.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(tempImg, 0, 0, w, h);
+          const compressedUrl = canvas.toDataURL('image/jpeg', 0.84);
+
+          if (targetImgId) {
+            const imgEl = document.getElementById(targetImgId);
+            if (imgEl) imgEl.src = compressedUrl;
+            saveSinglePhoto(targetImgId, compressedUrl);
+            renderPhotoManagerGrid();
+          }
+
+          if (typeof onComplete === 'function') {
+            onComplete(compressedUrl, file.name);
+          }
+          showToast('Foto berhasil diperbarui!');
+        };
+        tempImg.src = rawDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveSinglePhoto(imgId, dataUrl) {
+      try {
+        const raw = localStorage.getItem(STORAGE_PHOTOS_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        map[imgId] = dataUrl;
+        localStorage.setItem(STORAGE_PHOTOS_KEY, JSON.stringify(map));
+      } catch (err) {
+        showToast('Ukuran foto terlalu besar untuk penyimpanan otomatis browser.');
+      }
+    }
+
+    function restoreSavedPhotos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PHOTOS_KEY);
+        if (raw) {
+          const map = JSON.parse(raw);
+          Object.keys(map).forEach((imgId) => {
+            const el = document.getElementById(imgId);
+            if (el && map[imgId]) el.src = map[imgId];
+          });
+        }
+
+        const extraRaw = localStorage.getItem(STORAGE_EXTRA_DOCS_KEY);
+        if (extraRaw) {
+          extraDocsList = JSON.parse(extraRaw) || [];
+          renderExtraDocs();
+        }
+      } catch (err) {
+        // Abaikan kesalahan pembacaan penyimpanan
+      }
+    }
+
+    /**
+     * Pemilih Berkas untuk Mengganti Foto Slot Tertentu
+     */
+    function triggerPhotoUpload(targetImgId) {
+      activePhotoTargetId = targetImgId;
+      const input = document.getElementById('photoFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('photoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !activePhotoTargetId) return;
+      processAndApplyImage(file, activePhotoTargetId);
+    });
+
+    /**
+     * Menambah dan Menghapus Foto Dokumentasi Ekstra di Halaman 07
+     */
+    function addExtraDocumentationPhoto() {
+      const input = document.getElementById('extraDocFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('extraDocFileInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      files.forEach((file) => {
+        processAndApplyImage(file, null, (compressedUrl, fileName) => {
+          const cleanTitle = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
+          extraDocsList.push({
+            id: 'ekstra-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            title: cleanTitle || 'Dokumentasi Tambahan',
+            src: compressedUrl,
+          });
+          persistExtraDocs();
+          renderExtraDocs();
+          renderPhotoManagerGrid();
+        });
+      });
+    });
+
+    function removeExtraDocumentationPhoto(itemId) {
+      extraDocsList = extraDocsList.filter((item) => item.id !== itemId);
+      persistExtraDocs();
+      renderExtraDocs();
+      renderPhotoManagerGrid();
+      showToast('Foto dokumentasi ekstra dihapus.');
+    }
+
+    function persistExtraDocs() {
+      try {
+        localStorage.setItem(STORAGE_EXTRA_DOCS_KEY, JSON.stringify(extraDocsList));
+      } catch (err) {
+        showToast('Penyimpanan browser penuh untuk menambah foto ekstra.');
+      }
+    }
+
+    function renderExtraDocs() {
+      const grid = document.getElementById('extraDocsGrid');
+      const modalList = document.getElementById('modalExtraDocsList');
+      if (!grid) return;
+
+      if (extraDocsList.length === 0) {
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        grid.innerHTML = '';
+        if (modalList) {
+          modalList.innerHTML = '<p class="col-span-full text-xs text-zinc-500 italic">Belum ada foto dokumentasi ekstra yang ditambahkan.</p>';
+        }
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      grid.classList.add('grid');
+      grid.innerHTML = extraDocsList
+        .map(
+          (item) => `
+          <div class="relative group rounded-2xl overflow-hidden bg-zinc-900 aspect-[16/10] cursor-pointer shadow"
+               onclick="openDocModal('${escapeHtml(item.title)}', 'Dokumentasi tambahan kegiatan portofolio.', '${item.src}')">
+            <img src="${item.src}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <button
+              type="button"
+              onclick="event.stopPropagation(); removeExtraDocumentationPhoto('${item.id}');"
+              class="opacity-0 group-hover:opacity-100 transition absolute top-2 right-2 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold"
+            >
+              ✕ Hapus
+            </button>
+          </div>
+        `
+        )
+        .join('');
+
+      if (modalList) {
+        modalList.innerHTML = extraDocsList
+          .map(
+            (item) => `
+            <div class="relative rounded-xl overflow-hidden bg-zinc-900 border border-white/10 aspect-video">
+              <img src="${item.src}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
+              <button
+                type="button"
+                onclick="removeExtraDocumentationPhoto('${item.id}')"
+                class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-bold"
+              >
+                Hapus
+              </button>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * Mengaktifkan Tarik & Lepas (Drag-and-Drop) di Semua Bingkai Foto
+     */
+    function initDragAndDropPhotoSlots() {
+      document.querySelectorAll('[data-photo-slot]').forEach((zone) => {
+        const targetId = zone.getAttribute('data-photo-slot');
+
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('drag-over');
+        });
+
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) {
+            processAndApplyImage(file, targetId);
+          }
+        });
+      });
+    }
+
+    /**
+     * Modal Pengelola Foto
+     */
+    function openPhotoManagerModal() {
+      renderPhotoManagerGrid();
+      renderExtraDocs();
+      const modal = document.getElementById('photoManagerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoManagerModal() {
+      const modal = document.getElementById('photoManagerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderPhotoManagerGrid() {
+      const container = document.getElementById('photoSlotsGrid');
+      if (!container) return;
+
+      container.innerHTML = photoSlotCatalog
+        .map((slot) => {
+          const imgEl = document.getElementById(slot.id);
+          const currentSrc = imgEl ? imgEl.src : slot.defaultSrc;
+          return `
+            <div class="rounded-2xl bg-card border border-white/10 p-3 flex flex-col justify-between gap-2.5">
+              <div class="aspect-video w-full rounded-xl overflow-hidden bg-zinc-950">
+                <img src="${currentSrc}" alt="${slot.label}" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-zinc-200 truncate">${slot.label}</span>
+                <button
+                  type="button"
+                  onclick="triggerPhotoUpload('${slot.id}')"
+                  class="px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black text-[11px] font-extrabold uppercase shrink-0 transition"
+                >
+                  Ganti Foto
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Reset Semua Foto & Teks ke Pengaturan Awal (Tanpa confirm() atau alert())
+     */
+    function resetAllPhotosAndText() {
+      localStorage.removeItem(STORAGE_PHOTOS_KEY);
+      localStorage.removeItem(STORAGE_TEXT_KEY);
+      localStorage.removeItem(STORAGE_EXTRA_DOCS_KEY);
+
+      photoSlotCatalog.forEach((slot) => {
+        const el = document.getElementById(slot.id);
+        if (el) el.src = slot.defaultSrc;
+      });
+
+      extraDocsList = [];
+      renderExtraDocs();
+      renderPhotoManagerGrid();
+      showToast('Semua foto telah dikembalikan ke pengaturan awal.');
+    }
+
+    /**
+     * Efek Paralaks Gerakan Kursor pada Foto Profil Utama (Slide 0)
+     */
+    document.addEventListener('mousemove', (e) => {
+      if (currentSlide !== 0) return;
+      const card = document.getElementById('heroParallaxCard');
+      if (!card) return;
+      const xRatio = (e.clientX / window.innerWidth - 0.5) * 16;
+      const yRatio = (e.clientY / window.innerHeight - 0.5) * 12;
+      card.style.transform = `translate3d(${xRatio}px, ${yRatio}px, 0)`;
+    });
+
+    /**
+     * Kontrol Modal Pratinjau Dokumentasi
+     */
+    function openDocModal(title, desc, imgSrc) {
+      const modal = document.getElementById('docModal');
+      document.getElementById('docModalTitle').textContent = title;
+      document.getElementById('docModalDesc').textContent = desc;
+      document.getElementById('docModalImg').src = imgSrc;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDocModal() {
+      const modal = document.getElementById('docModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Salin Teks ke Papan Klip
+     */
+    function copyText(text) {
+      try {
+        const temp = document.createElement('input');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(`Berhasil disalin: ${text}`);
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      }
+    }
+
+    /**
+     * Penanganan Formulir Kontak
+     */
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('senderName').value.trim() || 'Pengirim';
+      const feedback = document.getElementById('formFeedback');
+      feedback.textContent = `Terima kasih, ${name}! Pesan Anda telah berhasil dicatat.`;
+      feedback.classList.remove('hidden');
+      event.target.reset();
+    }
+
+    /**
+     * Menampilkan Notifikasi Singkat di Pojok Kanan Bawah
+     */
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    /**
+     * Kontrol Laci Daftar Halaman
+     */
+    function closeDrawer() {
+      document.getElementById('slideDrawer').classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('slideDrawer').classList.toggle('hidden');
+    });
+
+    /**
+     * Navigasi Papan Ketik (Atas, Bawah, Kiri, Kanan, Escape)
+     */
+    document.addEventListener('keydown', (e) => {
+      const active = document.activeElement;
+      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable)) {
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Escape') {
+        closeDocModal();
+        closePhotoManagerModal();
+        closeDrawer();
+      }
+    });
+
+    /**
+     * Navigasi Roda Tetikus (Mouse Wheel) di Layar Lebar
+     */
+    window.addEventListener('wheel', (e) => {
+      if (window.innerWidth < 768) return;
+      if (wheelCooldown || isTransitioning) return;
+      if (!document.getElementById('photoManagerModal').classList.contains('hidden')) return;
+      if (!document.getElementById('docModal').classList.contains('hidden')) return;
+      if (Math.abs(e.deltaY) < 35) return;
+
+      wheelCooldown = true;
+      if (e.deltaY > 0) nextSlide();
+      else prevSlide();
+
+      setTimeout(() => {
+        wheelCooldown = false;
+      }, 850);
+    }, { passive: true });
+
+    /**
+     * Navigasi Gestur Geser (Swipe) di Layar Sentuh
+     */
+    const stage = document.getElementById('slideStage');
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length > 0) {
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      const diffY = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(diffY) > 65) {
+        if (diffY > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Inisialisasi saat halaman dimuat
+    restoreSavedTexts();
+    restoreSavedPhotos();
+    initDragAndDropPhotoSlots();
+    updateNavHighlight();
+    updateDotsAndCounter();
+  </script>
+</body>
+</html>
